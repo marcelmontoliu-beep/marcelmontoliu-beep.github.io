@@ -1,6 +1,6 @@
 // Service worker sencillo: guarda la app para que abra rápido y sin conexión.
 // Cambia VERSION en cada publicación para que el iPad descargue lo nuevo.
-const VERSION = 'marcel-os-v8';
+const VERSION = 'marcel-os-v9';
 self.addEventListener('install', (e) => { self.skipWaiting(); });
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== VERSION).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
